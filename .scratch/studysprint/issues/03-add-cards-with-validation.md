@@ -4,11 +4,11 @@
 
 **Blocked by:** 01 (App skeleton + create and list decks)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Each deck in the list on `/` links to its deck page
-- [ ] Adding front "hola" / back "hello" shows the card in box 1, and it persists after a reload (AC4)
-- [ ] An empty front shows "Front is required"; an empty back shows "Back is required"; nothing is created (AC5, AC6)
-- [ ] 201 characters on front or back shows "Front/Back must be 200 characters or fewer"; exactly 200 is accepted (AC7)
-- [ ] Front and back are trimmed, and whitespace-only counts as empty (AC8)
-- [ ] Unit tests cover all of the above validation rules
+- [x] Each deck in the list on `/` links to its deck page
+- [x] Adding front "hola" / back "hello" shows the card in box 1, and it persists after a reload (AC4)
+- [x] An empty front shows "Front is required"; an empty back shows "Back is required"; nothing is created (AC5, AC6)
+- [x] 201 characters on front or back shows "Front/Back must be 200 characters or fewer"; exactly 200 is accepted (AC7)
+- [x] Front and back are trimmed, and whitespace-only counts as empty (AC8)
+- [x] Unit tests cover all of the above validation rules
