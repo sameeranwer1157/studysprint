@@ -9,11 +9,21 @@ Built with Next.js 16 (App Router, TypeScript), Tailwind, Supabase Postgres and 
 |---|---|---|
 | 1 | GitHub repo | https://github.com/sameeranwer1157/studysprint |
 | 2 | Live Vercel URL | https://studysprint-puce.vercel.app |
-| 3 | PRD | [`.scratch/studysprint/spec.md`](.scratch/studysprint/spec.md) |
-| 4 | Tickets folder | [`.scratch/studysprint/issues/`](.scratch/studysprint/issues/) (5 tickets, all done) |
-| 5 | `npm test` passing | Screenshot attached separately: 23 tests passing |
-| 6 | `git log --oneline` (≥ 6 commits) | Screenshot attached separately |
+| 3 | PRD | [`.scratch/studysprint/spec.md`](../.scratch/studysprint/spec.md) |
+| 4 | Tickets folder | [`.scratch/studysprint/issues/`](../.scratch/studysprint/issues/) (5 tickets, all done) |
+| 5 | `npm test` passing | [`npm-test-passing.png`](npm-test-passing.png): 23 tests passing |
+| 6 | `git log --oneline` (≥ 6 commits) | [`git-log-oneline.png`](git-log-oneline.png): 19 commits |
 | 7 | Reflection | [Below](#reflection) |
+
+## Screenshots
+
+### `npm test`: 23 tests passing
+
+![npm test passing](npm-test-passing.png)
+
+### `git log --oneline`: 19 commits
+
+![git log --oneline](git-log-oneline.png)
 
 ## Process
 
@@ -75,7 +85,7 @@ Built with Next.js 16 (App Router, TypeScript), Tailwind, Supabase Postgres and 
 | `decks` | `id` uuid PK · `name` text (1–80) · `created_at` |
 | `cards` | `id` uuid PK · `deck_id` → `decks` (on delete cascade) · `front` text (1–200) · `back` text (1–200) · `box` int (1–5, default 1) · `created_at` |
 
-The schema is in [`supabase/schema.sql`](supabase/schema.sql).
+The schema is in [`supabase/schema.sql`](../supabase/schema.sql).
 
 ### Leitner rules
 
