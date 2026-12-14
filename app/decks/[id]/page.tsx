@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSupabase, isUuid, type Card } from "@/lib/supabase";
+import { BoxPips, buttonStyles, linkStyles, panelStyles } from "@/app/ui";
 import { AddCardForm } from "./AddCardForm";
 
 async function DeckDetails({ id }: { id: string }) {
@@ -17,42 +18,47 @@ async function DeckDetails({ id }: { id: string }) {
   ]);
   if (deckRes.error || cardsRes.error) {
     console.error("Loading deck failed:", deckRes.error?.message ?? cardsRes.error?.message);
-    return <p className="text-red-600">Could not load this deck.</p>;
+    return <p className="text-bad">This deck couldn’t be loaded. Refresh the page to try again.</p>;
   }
   if (!deckRes.data) notFound();
 
   const cards = (cardsRes.data ?? []) as Card[];
   return (
     <>
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">{deckRes.data.name}</h1>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight break-words sm:text-4xl">{deckRes.data.name}</h1>
+          <p className="mt-1 text-muted">
+            {cards.length === 1 ? "1 card" : `${cards.length} cards`}
+          </p>
+        </div>
         {cards.length > 0 ? (
-          <Link href={`/decks/${id}/study`} className="rounded bg-neutral-900 px-4 py-2 text-white">
-            Study
+          <Link href={`/decks/${id}/study`} className={buttonStyles.primary}>
+            Study this deck
           </Link>
         ) : (
-          <span aria-disabled className="rounded bg-neutral-300 px-4 py-2 text-neutral-600">
-            Study
+          <span aria-disabled className={buttonStyles.disabled}>
+            Study this deck
           </span>
         )}
       </div>
 
-      <h2 className="mb-3 text-lg font-semibold">Add a card</h2>
-      <AddCardForm deckId={id} />
+      <section className={`${panelStyles} mb-8 p-5`}>
+        <h2 className="mb-3 text-lg font-bold">Add a card</h2>
+        <AddCardForm deckId={id} />
+      </section>
 
-      <h2 className="mb-3 mt-8 text-lg font-semibold">Cards ({cards.length})</h2>
       {cards.length === 0 ? (
-        <p className="text-neutral-500">No cards yet — add one above.</p>
+        <p className="text-muted">No cards yet. Add one above to start studying.</p>
       ) : (
-        <ul className="divide-y divide-neutral-200 rounded border border-neutral-200">
+        <ul className={`${panelStyles} divide-y divide-line`}>
           {cards.map((card) => (
-            <li key={card.id} className="flex items-start justify-between gap-4 px-4 py-3">
-              <span>
-                <span className="font-medium">{card.front}</span>
-                <span className="text-neutral-400"> → </span>
-                {card.back}
-              </span>
-              <span className="shrink-0 text-sm text-neutral-500">Box {card.box}</span>
+            <li key={card.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-6">
+              <div className="min-w-0 flex-1">
+                <p className="font-bold break-words">{card.front}</p>
+                <p className="text-muted break-words">{card.back}</p>
+              </div>
+              <BoxPips box={card.box} />
             </li>
           ))}
         </ul>
@@ -63,15 +69,15 @@ async function DeckDetails({ id }: { id: string }) {
 
 export default function DeckPage({ params }: PageProps<"/decks/[id]">) {
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-10">
-      <Link href="/" className="mb-4 inline-block text-sm text-neutral-500 hover:underline">
-        ← All decks
+    <>
+      <Link href="/" className={`${linkStyles} mb-6 inline-block text-sm`}>
+        All decks
       </Link>
-      <Suspense fallback={<p className="text-neutral-500">Loading deck…</p>}>
+      <Suspense fallback={<p className="text-muted">Loading deck…</p>}>
         {params.then(({ id }) => (
           <DeckDetails id={id} />
         ))}
       </Suspense>
-    </main>
+    </>
   );
 }
