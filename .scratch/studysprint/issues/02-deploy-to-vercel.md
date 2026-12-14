@@ -4,9 +4,13 @@
 
 **Blocked by:** 01 (App skeleton + create and list decks)
 
-**Status:** ready-for-human
+**Status:** done
 
-- [ ] The repo is on GitHub (public), with no `.env*` files in its history
-- [ ] The Vercel project builds from `main` with the Next.js preset
-- [ ] Both environment variables are set in Vercel
-- [ ] On the live URL, creating a deck works and the deck persists after a reload
+- [x] The repo is on GitHub (public), with no `.env*` files in its history
+- [x] The Vercel project builds from `main` with the Next.js preset
+- [x] Both environment variables are set in Vercel
+- [x] On the live URL, creating a deck works and the deck persists after a reload
+
+## Comments
+
+- Live at https://studysprint-puce.vercel.app. The GitHub repo is connected, so pushes to `main` deploy automatically.

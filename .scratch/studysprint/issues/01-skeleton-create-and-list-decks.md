@@ -4,13 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
-- [ ] The schema SQL is in the repo, matches the spec's data model, and turns on row-level security for both tables
-- [ ] The Supabase client is used only in server code; no client component imports it
-- [ ] Creating a deck named "Spanish" shows it in the list, and it persists after a reload (AC1)
-- [ ] An empty or whitespace-only name shows "Name is required" and creates nothing (AC2)
-- [ ] An 81-character name shows "Name must be 80 characters or fewer" and creates nothing (AC3)
-- [ ] With no decks, an empty-state message is shown
-- [ ] Unit tests cover the deck-name rules (empty, whitespace, 80 accepted, 81 rejected, trimming)
+- [x] `npm run dev`, `npm test`, `npm run lint` and `npm run build` all work
+- [x] The schema SQL is in the repo, matches the spec's data model, and turns on row-level security for both tables
+- [x] The Supabase client is used only in server code; no client component imports it
+- [x] Creating a deck named "Spanish" shows it in the list, and it persists after a reload (AC1)
+- [x] An empty or whitespace-only name shows "Name is required" and creates nothing (AC2)
+- [x] An 81-character name shows "Name must be 80 characters or fewer" and creates nothing (AC3)
+- [x] With no decks, an empty-state message is shown
+- [x] Unit tests cover the deck-name rules (empty, whitespace, 80 accepted, 81 rejected, trimming)
