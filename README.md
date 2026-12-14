@@ -1,7 +1,10 @@
 # StudySprint
 
+Live: https://studysprint-puce.vercel.app
+
 A tiny flashcard app: create decks, add cards, and study them with Leitner boxes (1–5).
 
+- Submission summary: `SUBMISSION.md`
 - PRD: `.scratch/studysprint/spec.md`
 - Tickets: `.scratch/studysprint/issues/`
 - Database schema: `supabase/schema.sql`
