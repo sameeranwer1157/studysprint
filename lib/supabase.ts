@@ -12,3 +12,11 @@ export function getSupabase() {
 }
 
 export type Deck = { id: string; name: string; created_at: string };
+export type Card = { id: string; deck_id: string; front: string; back: string; box: number };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Deck ids come from the URL, so reject anything that isn't a UUID before querying.
+export function isUuid(value: string): boolean {
+  return UUID.test(value);
+}
