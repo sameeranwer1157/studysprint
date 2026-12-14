@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { connection } from "next/server";
 import { getSupabase, type Deck } from "@/lib/supabase";
 import { CreateDeckForm } from "./CreateDeckForm";
@@ -23,8 +24,10 @@ async function DeckList() {
   return (
     <ul className="divide-y divide-neutral-200 rounded border border-neutral-200">
       {decks.map((deck) => (
-        <li key={deck.id} className="px-4 py-3">
-          {deck.name}
+        <li key={deck.id}>
+          <Link href={`/decks/${deck.id}`} className="block px-4 py-3 hover:bg-neutral-50">
+            {deck.name}
+          </Link>
         </li>
       ))}
     </ul>
