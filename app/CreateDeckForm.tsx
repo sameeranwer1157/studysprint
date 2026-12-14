@@ -18,7 +18,6 @@ export function CreateDeckForm() {
         <input
           id="name"
           name="name"
-          maxLength={80}
           defaultValue={state.name}
           placeholder="e.g. Spanish verbs"
           aria-invalid={Boolean(state.error)}
