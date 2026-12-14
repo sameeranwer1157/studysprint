@@ -4,9 +4,9 @@
 
 **Blocked by:** 04 (Study mode with Leitner boxes)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] A consistent visual style on `/`, the deck page and the study page
-- [ ] The study card flips to show the answer (with a fallback that respects reduced motion)
-- [ ] There is no horizontal scrolling at 375px width, and buttons are easy to tap
-- [ ] All existing tests still pass, and the acceptance criteria from tickets 01, 03 and 04 still hold
+- [x] A consistent visual style on `/`, the deck page and the study page
+- [x] The study card flips to show the answer (with a fallback that respects reduced motion)
+- [x] There is no horizontal scrolling at 375px width, and buttons are easy to tap
+- [x] All existing tests still pass, and the acceptance criteria from tickets 01, 03 and 04 still hold
