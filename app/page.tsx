@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getSupabase, type Deck } from "@/lib/supabase";
+import { panelStyles } from "./ui";
 import { CreateDeckForm } from "./CreateDeckForm";
 
 async function DeckList() {
@@ -13,19 +14,22 @@ async function DeckList() {
 
   if (error) {
     console.error("Loading decks failed:", error.message);
-    return <p className="text-red-600">Could not load decks.</p>;
+    return <p className="text-bad">Decks couldn’t be loaded. Refresh the page to try again.</p>;
   }
 
   const decks = (data ?? []) as Deck[];
   if (decks.length === 0) {
-    return <p className="text-neutral-500">No decks yet — create one above.</p>;
+    return <p className="text-muted">No decks yet. Create your first one above.</p>;
   }
 
   return (
-    <ul className="divide-y divide-neutral-200 rounded border border-neutral-200">
+    <ul className={`${panelStyles} divide-y divide-line overflow-hidden`}>
       {decks.map((deck) => (
         <li key={deck.id}>
-          <Link href={`/decks/${deck.id}`} className="block px-4 py-3 hover:bg-neutral-50">
+          <Link
+            href={`/decks/${deck.id}`}
+            className="block px-5 py-4 text-lg hover:bg-paper focus-visible:bg-paper focus-visible:outline-none"
+          >
             {deck.name}
           </Link>
         </li>
@@ -36,13 +40,17 @@ async function DeckList() {
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-10">
-      <h1 className="mb-6 text-3xl font-bold">StudySprint</h1>
+    <>
+      <h1 className="mb-2 text-3xl font-bold tracking-tight sm:text-4xl">Your decks</h1>
+      <p className="mb-8 text-muted">
+        Cards you miss come back first. Cards you know move up a box and wait their turn.
+      </p>
       <CreateDeckForm />
-      <h2 className="mb-3 mt-8 text-lg font-semibold">Your decks</h2>
-      <Suspense fallback={<p className="text-neutral-500">Loading decks…</p>}>
-        <DeckList />
-      </Suspense>
-    </main>
+      <div className="mt-4">
+        <Suspense fallback={<p className="text-muted">Loading decks…</p>}>
+          <DeckList />
+        </Suspense>
+      </div>
+    </>
   );
 }
