@@ -4,14 +4,14 @@
 
 **Blocked by:** 03 (Add cards to a deck, with validation)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Box 2 + correct → box 3 (AC9)
-- [ ] Box 5 + correct → stays in box 5 (AC10)
-- [ ] Box 4 + wrong → box 1 (AC11)
-- [ ] Cards in boxes 3, 1, 2 are ordered box 1, box 2, box 3 (AC12)
-- [ ] Each card appears exactly once per session; the summary shows the correct count (AC13)
-- [ ] After answering and reloading the deck page, the card shows its new box (AC14)
-- [ ] A deck with no cards shows "This deck has no cards yet" with a link back to the deck (AC15)
-- [ ] The box is saved by a Server Action that reads the current box and applies `nextBox`
-- [ ] Shuffling within a box can be made deterministic in tests by passing in the random source
+- [x] Box 2 + correct → box 3 (AC9)
+- [x] Box 5 + correct → stays in box 5 (AC10)
+- [x] Box 4 + wrong → box 1 (AC11)
+- [x] Cards in boxes 3, 1, 2 are ordered box 1, box 2, box 3 (AC12)
+- [x] Each card appears exactly once per session; the summary shows the correct count (AC13)
+- [x] After answering and reloading the deck page, the card shows its new box (AC14)
+- [x] A deck with no cards shows "This deck has no cards yet" with a link back to the deck (AC15)
+- [x] The box is saved by a Server Action that reads the current box and applies `nextBox`
+- [x] Shuffling within a box can be made deterministic in tests by passing in the random source
