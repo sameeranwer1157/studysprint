@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { getSupabase } from "@/lib/supabase";
 import { isUuid } from "@/lib/supabase";
+import { nextBox } from "@/lib/leitner";
 import { validateCard, validateDeck } from "@/lib/validation";
 
 export type DeckFormState = { error?: string; name?: string };
@@ -49,4 +50,26 @@ export async function addCard(
 
   refresh();
   return {};
+}
+
+export type AnswerResult = { box: number } | { error: string };
+
+// Moves a card between Leitner boxes. No refresh(): the study session keeps its own snapshot.
+export async function recordAnswer(cardId: string, correct: boolean): Promise<AnswerResult> {
+  if (!isUuid(cardId)) return { error: "Card not found." };
+  const supabase = getSupabase();
+
+  const { data, error } = await supabase.from("cards").select("box").eq("id", cardId).maybeSingle();
+  if (error || !data) {
+    console.error("recordAnswer read failed:", error?.message ?? "card not found");
+    return { error: "Could not save your answer." };
+  }
+
+  const box = nextBox(data.box, correct);
+  const { error: updateError } = await supabase.from("cards").update({ box }).eq("id", cardId);
+  if (updateError) {
+    console.error("recordAnswer update failed:", updateError.message);
+    return { error: "Could not save your answer." };
+  }
+  return { box };
 }
